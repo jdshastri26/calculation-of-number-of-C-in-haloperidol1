@@ -1,0 +1,55 @@
+class Haloperidol:
+    def __init__(self):
+        self.formula = "C21H23ClFNO2"
+        self.elements = {
+            'C': {'count': 21, 'atomic_weight': 12.01},
+            'H': {'count': 23, 'atomic_weight': 1.008},
+            'Cl': {'count': 1, 'atomic_weight': 35.45},
+            'F': {'count': 1, 'atomic_weight': 19.00},
+            'N': {'count': 1, 'atomic_weight': 14.01},
+            'O': {'count': 2, 'atomic_weight': 16.00},
+        }
+        self.molecular_weight = self._calculate_molecular_weight()
+    
+    def _calculate_molecular_weight(self):
+        return sum(data['count'] * data['atomic_weight']
+                   for data in self.elements.values())
+
+    def element_percentage(self, symbol):
+        if symbol not in self.elements:
+            raise ValueError(f"Element '{symbol}' not found in Haloperidol.")
+
+        element_data = self.elements[symbol]
+        element_weight = element_data['count'] * element_data['atomic_weight']
+        return (element_weight / self.molecular_weight) * 100
+
+    def composition_analysis(self):
+        print("Haloperidol Composition Analysis")
+        print("=" * 40)
+        print(f"Molecular Formula: {self.formula}")
+        print(f"Molecular Weight: {self.molecular_weight:.2f} g/mol")
+        print("-" * 40)
+
+        results = {}
+        for symbol, data in self.elements.items():
+            weight = data['count'] * data['atomic_weight']
+            percent = (weight / self.molecular_weight) * 100
+
+            results[symbol] = {
+                "count": data['count'],
+                "weight": weight,
+                "percentage": percent
+            }
+
+            print(f"{symbol}: {data['count']} atoms, "
+                  f"{weight:.2f} g/mol, "
+                  f"{percent:.2f}%")
+
+        return results
+
+
+# Usage
+h = Haloperidol()
+composition = h.composition_analysis()
+
+print(f"\nCarbon content specifically: {composition['C']['percentage']:.2f}%")
